@@ -12,8 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { php: '8.3', symfony: '' }
-          - { php: '8.4', symfony: '8.*' }
+          # the oldest and newest PHP and Symfony lines composer.json accepts (the LTS lines a company runs)
+          - { php: '8.1', symfony: '6.4.*' }
+          - { php: '8.2', symfony: '7.4.*' }
+          - { php: '8.4', symfony: '' }
+          - { php: '8.5', symfony: '8.*' }
     name: PHP ${{ matrix.php }}${{ matrix.symfony && format(' / Symfony {0}', matrix.symfony) || '' }}
     env:
       SYMFONY_REQUIRE: ${{ matrix.symfony }}
@@ -23,6 +26,8 @@ jobs:
         with: { php-version: '${{ matrix.php }}', coverage: none, tools: 'composer, flex', extensions: pdo_sqlite }
       - run: composer update --no-interaction --no-progress --prefer-dist
       - run: vendor/bin/phpunit --log-junit junit.xml
+      # what a project installing the bundle gets today: a known vulnerable dependency fails the build
+      - run: composer update --no-interaction --no-progress --quiet && composer audit --abandoned=report
       - name: Report failures as annotations
         if: failure()
         run: |

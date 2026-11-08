@@ -6,6 +6,15 @@ versioning follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- `SECURITY.md`: vulnerabilities are reported privately through GitHub (Security → Report
+  a vulnerability), with the answer and fix times, what is in scope, the PHP and Symfony
+  lines and the versioning policy.
+- CI tests the oldest and newest PHP and Symfony lines `composer.json` accepts (PHP 8.1 with
+  Symfony 6.4 up to PHP 8.5 with Symfony 8) and runs `composer audit` on the dependencies.
+- README: the supported PHP and Symfony lines, and how to configure Echo when Flex does
+  not apply the contrib recipe.
+
 ## [0.1.2] — 2026-10-26
 
 ### Fixed
@@ -45,3 +54,8 @@ emails and morning digests of two existing sites.
   written through DBAL with a native upsert on PostgreSQL, MySQL/MariaDB and SQLite.
 - Texts in English and French (translation domain `echo`), with labels for common events.
 - Flex recipe (`recipe/`).
+
+[Unreleased]: https://github.com/acencyril/echo-bundle/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/acencyril/echo-bundle/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/acencyril/echo-bundle/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/acencyril/echo-bundle/releases/tag/v0.1.0

@@ -28,6 +28,13 @@ composer require acencyril/echo-bundle
 
 PHP 8.1+, Symfony 6.4, 7 ou 8, Doctrine ORM 2.17+ ou 3.
 
+La recette Flex ([symfony/recipes-contrib](https://github.com/symfony/recipes-contrib/tree/main/acencyril/echo-bundle))
+enregistre le bundle et écrit `config/packages/echo.yaml` ; Flex n'applique les recettes
+contrib que si le projet les autorise (`composer config extra.symfony.allow-contrib true`).
+Sinon, ajoutez `Acencyril\EchoBundle\EchoBundle::class => ['all' => true]` à
+`config/bundles.php` et copiez [`recipe/config/packages/echo.yaml`](recipe/config/packages/echo.yaml)
+dans `config/packages/`.
+
 ---
 
 ## Démarrage
