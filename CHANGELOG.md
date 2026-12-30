@@ -6,6 +6,9 @@ versioning follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Chinese (`zh`) texts for the emails, selectable with `locale: zh`.
+
 ### Changed
 - `SECURITY.md`: vulnerabilities are reported privately through GitHub (Security → Report
   a vulnerability), with the answer and fix times, what is in scope, the PHP and Symfony

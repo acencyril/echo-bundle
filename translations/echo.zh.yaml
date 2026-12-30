@@ -1,0 +1,32 @@
+# Echo 的文本（域 "echo"）。自定义事件可在 translations/echo.zh.yaml 中
+# 以 echo.event.<name> 添加，或在 config/packages/echo.yaml 中为每个事件设置 "label"。
+echo:
+    event:
+        page_view: 页面浏览
+        signup: 注册
+        login: 登录
+        contact: 联系留言
+        lead: 新联系人
+        order: 订单
+        checkout: 开始结账
+        payment: 付款
+        subscription: 订阅
+        cancellation: 取消
+        refund: 退款
+        trial: 开始试用
+        error: 错误
+    mail:
+        event:
+            subject: '[%site%] %label%：%summary%'
+            subject_bare: '[%site%] %label%'
+        admin: '后台：%url%'
+        footer: 'Echo，来自 %site%。接收内容在 config/packages/echo.yaml 中设置。'
+    digest:
+        subject: '[%site%] %date%：%figures%'
+        title: '%date% 的一天'
+        counter: '%label%：%count%'
+        notable: '重要事件'
+        more: '…另有 %count% 条。'
+        held: '其中 %count% 条当时未发送（安静时段或每小时上限）。'
+    'yes': '是'
+    'no': '否'

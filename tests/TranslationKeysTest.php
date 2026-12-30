@@ -19,18 +19,19 @@ final class TranslationKeysTest extends TestCase
         return $out;
     }
 
-    public function testFrenchAndEnglishHaveTheSameKeysAndPlaceholders(): void
+    public function testAllLocalesHaveTheSameKeysAndPlaceholders(): void
     {
         $en = self::keys(Yaml::parseFile(__DIR__.'/../translations/echo.en.yaml'));
-        $fr = self::keys(Yaml::parseFile(__DIR__.'/../translations/echo.fr.yaml'));
-
-        self::assertSame(array_keys($en), array_keys($fr));
-        foreach ($en as $key => $text) {
-            preg_match_all('/%\w+%/', (string) $text, $a);
-            preg_match_all('/%\w+%/', (string) $fr[$key], $b);
-            sort($a[0]);
-            sort($b[0]);
-            self::assertSame($a[0], $b[0], $key);
+        foreach (['fr', 'zh'] as $locale) {
+            $other = self::keys(Yaml::parseFile(__DIR__.'/../translations/echo.'.$locale.'.yaml'));
+            self::assertSame(array_keys($en), array_keys($other), $locale);
+            foreach ($en as $key => $text) {
+                preg_match_all('/%\w+%/', (string) $text, $a);
+                preg_match_all('/%\w+%/', (string) $other[$key], $b);
+                sort($a[0]);
+                sort($b[0]);
+                self::assertSame($a[0], $b[0], $locale.' '.$key);
+            }
         }
     }
 
