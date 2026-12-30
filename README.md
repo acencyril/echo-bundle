@@ -289,6 +289,10 @@ vendor/bin/phpunit
 The suite runs on in-memory SQLite. To run it on another database:
 `ECHO_TEST_DATABASE_URL="postgresql://user:pass@127.0.0.1:5432/echo_test" vendor/bin/phpunit`.
 
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 MIT
