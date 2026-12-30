@@ -20,7 +20,7 @@ composer require acencyril/echo-bundle
 - Counters per day in your own database: no cookie, no visitor stored, no third party.
   Crawlers, monitors and link previews are left out of page views.
 - Never breaks your app: a mail or database failure is logged, never thrown.
-- French and English texts, through translation keys.
+- French, English and Chinese texts, through translation keys.
 
 PHP 8.1+, Symfony 6.4, 7 or 8, Doctrine ORM 2.17+ or 3.
 
@@ -42,7 +42,7 @@ echo:
     owner: '%env(ECHO_OWNER)%'          # who receives the emails
     sender: '%env(ECHO_SENDER)%'        # the From address, accepted by your mail provider
     site_name: 'My site'                # in every subject
-    locale: en                          # en or fr
+    locale: en                          # en, fr or zh
     timezone: 'Europe/Paris'
     admin_url: 'https://example.com/admin'
     throttle: 10                        # immediate emails per hour and per event, at most
@@ -202,7 +202,7 @@ Echo, for My site. What you receive is set in config/packages/echo.yaml.
 | `owner` | — | Who receives the emails. Unset: events are counted, no email is sent (a warning is logged). |
 | `sender` | — | The From address; the name shown is `site_name`. Unset: as for `owner`. |
 | `site_name` | `Echo` | In every subject, so several sites can share an inbox. |
-| `locale` | `en` | `en` or `fr`. |
+| `locale` | `en` | `en`, `fr` or `zh`. |
 | `timezone` | PHP's | Days, times and quiet hours. |
 | `admin_url` | — | A link at the end of every email. |
 | `currency` | `EUR` | For an `amount` without a `currency`. |

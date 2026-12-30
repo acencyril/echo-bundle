@@ -6,6 +6,9 @@ versioning follows [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- Chinese (`zh`) texts for the emails, selectable with `locale: zh`.
+
 ### Changed
 - `CONTRIBUTING.md`: how to set up, run the tests, try the bundle in an
   application, and what a pull request needs; linked from the README.

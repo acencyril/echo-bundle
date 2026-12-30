@@ -24,7 +24,7 @@ composer require acencyril/echo-bundle
   comptent pas dans les pages vues.
 - Ne casse jamais votre application : un échec d'envoi ou de base de données est
   journalisé, jamais levé.
-- Textes en français et en anglais, par clés de traduction.
+- Textes en français, en anglais et en chinois, par clés de traduction.
 
 PHP 8.1+, Symfony 6.4, 7 ou 8, Doctrine ORM 2.17+ ou 3.
 
@@ -46,7 +46,7 @@ echo:
     owner: '%env(ECHO_OWNER)%'          # qui reçoit les e-mails
     sender: '%env(ECHO_SENDER)%'        # l'expéditeur, accepté par votre fournisseur d'e-mail
     site_name: 'Mon site'               # dans chaque objet
-    locale: fr                          # fr ou en
+    locale: fr                          # fr, en ou zh
     timezone: 'Europe/Paris'
     admin_url: 'https://example.com/admin'
     throttle: 10                        # e-mails immédiats par heure et par événement, au plus
@@ -208,7 +208,7 @@ Echo, pour Mon site. Ce que vous recevez se règle dans config/packages/echo.yam
 | `owner` | — | Qui reçoit les e-mails. Absent : les événements sont comptés, aucun e-mail n'est envoyé (un avertissement est journalisé). |
 | `sender` | — | L'adresse d'expédition ; le nom affiché est `site_name`. Absent : comme pour `owner`. |
 | `site_name` | `Echo` | Dans chaque objet, pour que plusieurs sites partagent une boîte. |
-| `locale` | `en` | `en` ou `fr`. |
+| `locale` | `en` | `en`, `fr` ou `zh`. |
 | `timezone` | celui de PHP | Jours, heures et heures calmes. |
 | `admin_url` | — | Un lien à la fin de chaque e-mail. |
 | `currency` | `EUR` | Pour un `amount` sans `currency`. |

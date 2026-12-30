@@ -35,7 +35,7 @@ final class Configuration implements ConfigurationInterface
                     ->info('The From address, one your mail provider accepts for this site. Unset: no email is sent.')->end()
                 ->scalarNode('site_name')->defaultValue('Echo')
                     ->info('Shown in every subject, so the emails of several sites can be told apart.')->end()
-                ->enumNode('locale')->values(['fr', 'en'])->defaultValue('en')->end()
+                ->enumNode('locale')->values(['fr', 'en', 'zh'])->defaultValue('en')->end()
                 ->scalarNode('timezone')->defaultNull()
                     ->info('Days, hours and quiet hours are read in this timezone. Default: the PHP one.')
                     ->validate()->ifTrue(static fn ($v) => null !== $v && !\in_array($v, \DateTimeZone::listIdentifiers(), true))

@@ -239,7 +239,7 @@ final class Postman
     {
         $local = $at->setTimezone($this->settings->timezone);
         if (class_exists(\IntlDateFormatter::class)) {
-            $pattern = 'fr' === $this->settings->locale() ? 'EEEE d MMMM y' : 'EEEE, MMMM d, y';
+            $pattern = match ($this->settings->locale()) { 'fr' => 'EEEE d MMMM y', 'zh' => 'y年M月d日 EEEE', default => 'EEEE, MMMM d, y' };
             $f = new \IntlDateFormatter($this->settings->locale(), \IntlDateFormatter::NONE, \IntlDateFormatter::NONE, $this->settings->timezone, null, $pattern);
             $s = $f->format($local);
             if (false !== $s) {
